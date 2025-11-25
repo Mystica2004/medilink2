@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { FaFileMedical, FaUser, FaCalendarAlt, FaSearch, FaFilter, FaEye, FaDownload } from "react-icons/fa";
+import {
+  FaFileMedical,
+  FaUser,
+  FaCalendarAlt,
+  FaSearch,
+  FaFilter,
+  FaEye,
+  FaDownload,
+} from "react-icons/fa";
 import DoctorDashboardLayout from "./DoctorDashboardLayout";
 
 const DoctorDashboard = () => {
@@ -29,9 +37,10 @@ const DoctorDashboard = () => {
 
   // Filter reports based on search term and filter
   const filteredReports = reports.filter((report) => {
-    const matchesSearch = report.patientId?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          report.extractedText?.toLowerCase().includes(searchTerm.toLowerCase());
-    
+    const matchesSearch =
+      report.patientId?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      report.extractedText?.toLowerCase().includes(searchTerm.toLowerCase());
+
     if (filter === "all") return matchesSearch;
     if (filter === "recent") {
       const oneWeekAgo = new Date();
@@ -43,38 +52,38 @@ const DoctorDashboard = () => {
 
   // Format date function
   const formatDate = (dateString) => {
-    const options = { year: 'numeric', month: 'short', day: 'numeric' };
+    const options = { year: "numeric", month: "short", day: "numeric" };
     return new Date(dateString).toLocaleDateString(undefined, options);
   };
 
   return (
     <DoctorDashboardLayout>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">Patient Reports</h1>
-        <p className="text-gray-600">View and manage patient medical reports</p>
+        <h1 className="text-4xl font-extrabold text-gray-900 mb-2 tracking-tight">
+          Patient Reports
+        </h1>
+        <p className="text-gray-600 text-lg">
+          View and manage all medical records at a glance
+        </p>
       </div>
 
       {/* Search and Filter Section */}
-      <div className="bg-white rounded-2xl shadow-sm p-6 mb-8 border border-gray-100">
+      <div className="bg-white rounded-2xl shadow-md p-6 mb-10 border border-gray-100">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="relative flex-1">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <FaSearch className="text-gray-400" />
-            </div>
+            <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
               type="text"
-              placeholder="Search by patient name or report content"
-              className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              placeholder="Search by patient name or content"
+              className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           <div className="relative flex-1">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <FaFilter className="text-gray-400" />
-            </div>
+            <FaFilter className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <select
-              className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none"
+              className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition bg-white"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
             >
@@ -86,46 +95,48 @@ const DoctorDashboard = () => {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl shadow-sm p-6 border border-blue-100">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div className="bg-gradient-to-br from-blue-100 to-indigo-200 rounded-2xl shadow hover:shadow-lg transition p-6">
           <div className="flex items-center">
-            <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4">
-              <FaFileMedical className="text-blue-600 text-xl" />
+            <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center mr-4 shadow-sm">
+              <FaFileMedical className="text-blue-600 text-2xl" />
             </div>
             <div>
-              <p className="text-sm text-gray-500">Total Reports</p>
-              <p className="text-3xl font-bold text-gray-800">{reports.length}</p>
+              <p className="text-sm text-gray-600">Total Reports</p>
+              <p className="text-3xl font-bold text-gray-900">{reports.length}</p>
             </div>
           </div>
         </div>
-        
-        <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl shadow-sm p-6 border border-green-100">
+
+        <div className="bg-gradient-to-br from-green-100 to-emerald-200 rounded-2xl shadow hover:shadow-lg transition p-6">
           <div className="flex items-center">
-            <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
-              <FaUser className="text-green-600 text-xl" />
+            <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center mr-4 shadow-sm">
+              <FaUser className="text-green-600 text-2xl" />
             </div>
             <div>
-              <p className="text-sm text-gray-500">Unique Patients</p>
-              <p className="text-3xl font-bold text-gray-800">
-                {[...new Set(reports.map(r => r.patientId?._id))].length}
+              <p className="text-sm text-gray-600">Unique Patients</p>
+              <p className="text-3xl font-bold text-gray-900">
+                {[...new Set(reports.map((r) => r.patientId?._id))].length}
               </p>
             </div>
           </div>
         </div>
-        
-        <div className="bg-gradient-to-br from-purple-50 to-violet-50 rounded-2xl shadow-sm p-6 border border-purple-100">
+
+        <div className="bg-gradient-to-br from-purple-100 to-violet-200 rounded-2xl shadow hover:shadow-lg transition p-6">
           <div className="flex items-center">
-            <div className="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mr-4">
-              <FaCalendarAlt className="text-purple-600 text-xl" />
+            <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center mr-4 shadow-sm">
+              <FaCalendarAlt className="text-purple-600 text-2xl" />
             </div>
             <div>
-              <p className="text-sm text-gray-500">This Week</p>
-              <p className="text-3xl font-bold text-gray-800">
-                {reports.filter(r => {
-                  const oneWeekAgo = new Date();
-                  oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
-                  return new Date(r.createdAt) >= oneWeekAgo;
-                }).length}
+              <p className="text-sm text-gray-600">This Week</p>
+              <p className="text-3xl font-bold text-gray-900">
+                {
+                  reports.filter((r) => {
+                    const oneWeekAgo = new Date();
+                    oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+                    return new Date(r.createdAt) >= oneWeekAgo;
+                  }).length
+                }
               </p>
             </div>
           </div>
@@ -133,9 +144,9 @@ const DoctorDashboard = () => {
       </div>
 
       {/* Reports Section */}
-      <div className="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+      <div className="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-semibold text-gray-800">Medical Reports</h2>
+          <h2 className="text-2xl font-semibold text-gray-900">Medical Reports</h2>
           <div className="text-sm text-gray-500">
             Showing {filteredReports.length} of {reports.length} reports
           </div>
@@ -146,15 +157,17 @@ const DoctorDashboard = () => {
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
           </div>
         ) : filteredReports.length === 0 ? (
-          <div className="text-center py-12">
-            <div className="w-24 h-24 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-6">
+          <div className="text-center py-16">
+            <div className="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-6">
               <FaFileMedical className="text-blue-500 text-3xl" />
             </div>
-            <h3 className="text-xl font-semibold text-gray-800 mb-2">No reports found</h3>
+            <h3 className="text-xl font-semibold text-gray-800 mb-2">
+              No reports found
+            </h3>
             <p className="text-gray-600 max-w-md mx-auto">
-              {searchTerm || filter !== "all" 
-                ? "Try adjusting your search or filter criteria" 
-                : "No medical reports have been uploaded to you yet."}
+              {searchTerm || filter !== "all"
+                ? "Try adjusting your search or filter criteria"
+                : "No medical reports have been uploaded yet."}
             </p>
           </div>
         ) : (
@@ -162,7 +175,7 @@ const DoctorDashboard = () => {
             {filteredReports.map((report) => (
               <div
                 key={report._id}
-                className="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-all duration-200"
+                className="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-200"
               >
                 <div className="flex justify-between items-start mb-4">
                   <div>
@@ -170,7 +183,7 @@ const DoctorDashboard = () => {
                       <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
                         <FaUser className="text-blue-600" />
                       </div>
-                      <h3 className="text-lg font-semibold text-gray-800">
+                      <h3 className="text-lg font-semibold text-gray-900">
                         {report.patientId?.name || "Unknown Patient"}
                       </h3>
                     </div>
@@ -180,24 +193,26 @@ const DoctorDashboard = () => {
                     </div>
                   </div>
                   <div className="flex space-x-2">
-                    <button className="p-2 text-blue-600 hover:bg-blue-100 rounded-lg transition">
+                    <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition">
                       <FaEye />
                     </button>
-                    <button className="p-2 text-green-600 hover:bg-green-100 rounded-lg transition">
+                    <button className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition">
                       <FaDownload />
                     </button>
                   </div>
                 </div>
-                
+
                 <div className="mb-4">
-                  <h4 className="text-sm font-medium text-gray-700 mb-2">Extracted Text:</h4>
+                  <h4 className="text-sm font-medium text-gray-700 mb-2">
+                    Extracted Text
+                  </h4>
                   <div className="bg-white p-4 rounded-lg border border-gray-200 max-h-48 overflow-y-auto">
-                    <p className="text-gray-800 whitespace-pre-line text-sm">
+                    <p className="text-gray-800 whitespace-pre-line text-sm leading-relaxed">
                       {report.extractedText || "No text extracted from this report"}
                     </p>
                   </div>
                 </div>
-                
+
                 {report.fileUrl && (
                   <div className="flex justify-between items-center mt-4 pt-4 border-t border-gray-200">
                     <span className="text-sm text-gray-500">Original Document</span>

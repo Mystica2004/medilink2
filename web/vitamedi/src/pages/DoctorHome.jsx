@@ -8,16 +8,17 @@ import {
   FaUserMd,
   FaNotesMedical,
   FaArrowRight,
-  FaUser,
-  FaSignOutAlt
+  FaSignOutAlt,
 } from "react-icons/fa";
 import DoctorDashboardLayout from "./DoctorDashboardLayout";
+
 const DoctorHome = () => {
   const navigate = useNavigate();
   const [doctor, setDoctor] = useState(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState(false);
   const token = localStorage.getItem("token");
+
   useEffect(() => {
     const fetchDoctorData = async () => {
       if (!token) {
@@ -44,20 +45,24 @@ const DoctorHome = () => {
     };
     fetchDoctorData();
   }, [token]);
+
   useEffect(() => {
     if (authError) {
       navigate("/login");
     }
   }, [authError, navigate]);
+
   const handleNavigation = (route) => {
     navigate(route);
   };
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("role");
     localStorage.removeItem("name");
     navigate("/login");
   };
+
   const actions = [
     {
       icon: <FaFileMedical size={28} className="text-white" />,
@@ -81,49 +86,31 @@ const DoctorHome = () => {
       bg: "from-purple-500 to-purple-600",
     },
   ];
+
   const stats = [
     {
       title: "Appointments Today",
       value: 12,
       icon: <FaCalendarCheck size={20} className="text-green-600" />,
-      bg: "bg-green-100",
+      bg: "bg-green-50",
       border: "border-green-200",
     },
     {
       title: "Patients This Week",
       value: 48,
       icon: <FaUserMd size={20} className="text-purple-600" />,
-      bg: "bg-purple-100",
+      bg: "bg-purple-50",
       border: "border-purple-200",
     },
     {
       title: "Pending Reports",
       value: 5,
       icon: <FaNotesMedical size={20} className="text-red-500" />,
-      bg: "bg-red-100",
+      bg: "bg-red-50",
       border: "border-red-200",
     },
   ];
-  const getSpecializationTheme = (specialization) => {
-    if (!specialization) return "from-purple-500 to-indigo-600";
-    const spec = specialization.toLowerCase();
-    if (spec.includes("cardio") || spec.includes("heart")) {
-      return "from-pink-500 to-rose-500";
-    } else if (spec.includes("neuro") || spec.includes("brain")) {
-      return "from-blue-500 to-cyan-500";
-    } else if (spec.includes("dental") || spec.includes("tooth")) {
-      return "from-teal-500 to-emerald-500";
-    } else if (spec.includes("eye") || spec.includes("opto")) {
-      return "from-indigo-500 to-purple-500";
-    } else if (spec.includes("ped") || spec.includes("child")) {
-      return "from-yellow-500 to-amber-500";
-    } else if (spec.includes("ortho") || spec.includes("bone")) {
-      return "from-gray-500 to-slate-600";
-    } else {
-      return "from-purple-500 to-indigo-600";
-    }
-  };
-  const theme = getSpecializationTheme(doctor?.profile?.specialization);
+
   if (loading) {
     return (
       <DoctorDashboardLayout>
@@ -133,50 +120,49 @@ const DoctorHome = () => {
       </DoctorDashboardLayout>
     );
   }
-  if (authError) {
-    return null;
-  }
+
+  if (authError) return null;
+
   return (
     <DoctorDashboardLayout>
       <div className="relative min-h-screen pb-16">
-        {/* Main content */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">Welcome Back, Dr. {doctor?.name || localStorage.getItem("name")}</h1>
-          <p className="text-gray-600">Here's what's happening with your practice today.</p>
-        </div>
-        
-        {/* Stats */}
+        {/* Welcome */}
         <div className="mb-10">
+          <h1 className="text-3xl font-bold text-gray-800 mb-2">
+            Welcome Back, Dr. {doctor?.name || localStorage.getItem("name")}
+          </h1>
+          <p className="text-gray-600 text-lg">
+            Here’s what’s happening with your practice today.
+          </p>
+        </div>
+
+        {/* Stats */}
+        <div className="mb-12">
           <h2 className="text-xl font-semibold text-gray-800 mb-4">Overview</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {stats.map((item, index) => (
               <div
                 key={index}
-                className={`bg-white rounded-2xl shadow-sm p-6 border ${item.border} transition-all hover:shadow-md`}
+                className={`bg-white rounded-2xl shadow-sm p-6 border ${item.border} transition-all hover:shadow-lg hover:-translate-y-1 duration-200`}
               >
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-500 mb-1">{item.title}</p>
                     <p className="text-3xl font-bold text-gray-800">{item.value}</p>
                   </div>
-                  <div className={`w-14 h-14 rounded-full ${item.bg} flex items-center justify-center`}>
-                    {item.icon}
-                  </div>
+                  <div className={`w-14 h-14 rounded-full ${item.bg} flex items-center justify-center`}>{item.icon}</div>
                 </div>
               </div>
             ))}
           </div>
         </div>
-        {/* Actions */}
-        <div>
+
+        {/* Quick Actions */}
+        <div className="mb-12">
           <h2 className="text-xl font-semibold text-gray-800 mb-4">Quick Actions</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {actions.map((item, index) => (
-              <div
-                key={index}
-                onClick={() => handleNavigation(item.route)}
-                className="cursor-pointer group"
-              >
+              <div key={index} onClick={() => handleNavigation(item.route)} className="cursor-pointer group">
                 <div
                   className={`bg-gradient-to-br ${item.bg} rounded-2xl shadow-lg p-6 h-full transition-all transform group-hover:scale-[1.03] group-hover:shadow-xl`}
                 >
@@ -194,8 +180,9 @@ const DoctorHome = () => {
             ))}
           </div>
         </div>
-        {/* Appointments */}
-        <div className="mt-10">
+
+        {/* Today's Appointments */}
+        <div>
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-xl font-semibold text-gray-800">Today's Schedule</h2>
             <button
@@ -205,20 +192,20 @@ const DoctorHome = () => {
               View All <FaArrowRight className="ml-1 text-sm" />
             </button>
           </div>
+
           <div className="bg-white rounded-2xl shadow-sm p-6">
-            <div className="space-y-4">
+            <div className="divide-y divide-gray-100">
               {[
                 { time: "9:00 AM", name: "Michael Chen", type: "Follow-up" },
                 { time: "10:30 AM", name: "Emma Rodriguez", type: "Consultation" },
                 { time: "1:15 PM", name: "Robert Kim", type: "Check-up" },
               ].map((appointment, index) => (
-                <div
-                  key={index}
-                  className="flex items-center justify-between py-3 border-b border-gray-100 last:border-0"
-                >
+                <div key={index} className="flex items-center justify-between py-4">
                   <div className="flex items-center">
-                    <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4">
-                      <span className="text-blue-600 font-medium">{appointment.time.substring(0, 1)}</span>
+                    <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center mr-4">
+                      <span className="text-blue-600 font-semibold">
+                        {appointment.time.split(":")[0]}
+                      </span>
                     </div>
                     <div>
                       <p className="font-medium text-gray-800">{appointment.name}</p>
@@ -231,10 +218,11 @@ const DoctorHome = () => {
             </div>
           </div>
         </div>
-        {/* Logout Button Fixed Bottom Left */}
+
+        {/* Floating Logout Button */}
         <button
           onClick={handleLogout}
-          className="fixed bottom-4 left-4 bg-red-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-red-600 flex items-center gap-2"
+          className="fixed bottom-6 left-6 bg-red-500 text-white px-5 py-3 rounded-full shadow-lg hover:bg-red-600 transition-all flex items-center gap-2"
         >
           <FaSignOutAlt /> Logout
         </button>
@@ -242,4 +230,5 @@ const DoctorHome = () => {
     </DoctorDashboardLayout>
   );
 };
+
 export default DoctorHome;
